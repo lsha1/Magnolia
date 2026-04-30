@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnolia Flowers | Hobart's Luxury Florist Since 2003</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --white: #FFFFFF;
+    --off-white: #FAF8F6;
+    --blush: #F5E6E0;
+    --pink: #E8756D;
+    --pink-hover: #D4625A;
+    --black: #1A1A1A;
+    --charcoal: #333333;
+    --grey: #6B6B6B;
+    --light-grey: #E8E4E0;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Inter', -apple-system, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); color: var(--charcoal); background: var(--white); -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { text-decoration: none; color: inherit; }
+
+  /* ─── HEADER ─── */
+  .site-header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    transition: box-shadow 0.3s;
+  }
+  .site-header.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+  .header-inner {
+    max-width: 1280px; margin: 0 auto;
+    padding: 16px 40px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo-group { display: flex; flex-direction: column; align-items: flex-start; }
+  .logo-text {
+    font-family: var(--serif); font-size: 28px; font-weight: 400;
+    color: var(--black); letter-spacing: 0.5px;
+  }
+  .logo-sub {
+    font-family: var(--sans); font-size: 10px; font-weight: 500;
+    letter-spacing: 3px; text-transform: uppercase; color: var(--grey);
+    margin-top: 2px;
+  }
+  nav { display: flex; align-items: center; gap: 36px; }
+  nav a {
+    font-size: 13px; font-weight: 500; letter-spacing: 1px;
+    text-transform: uppercase; color: var(--charcoal);
+    position: relative; transition: color 0.3s;
+  }
+  nav a::after {
+    content: ''; position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px; background: var(--pink); transition: width 0.3s;
+  }
+  nav a:hover { color: var(--pink); }
+  nav a:hover::after { width: 100%; }
+  .nav-cta {
+    background: var(--pink); color: var(--white) !important;
+    padding: 10px 24px; border-radius: 2px; font-size: 12px !important;
+    letter-spacing: 1.5px; transition: background 0.3s;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--pink-hover); color: var(--white) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative; height: 100vh; min-height: 700px;
+    overflow: hidden; display: flex; align-items: center;
+    margin-top: 0;
+  }
+  .hero-img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 30%;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.15) 60%, transparent 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 620px; padding: 0 40px 0 80px;
+  }
+  .hero-tag {
+    font-family: var(--sans); font-size: 11px; font-weight: 600;
+    letter-spacing: 4px; text-transform: uppercase;
+    color: rgba(255,255,255,0.8); margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: var(--serif); font-size: 56px; font-weight: 400;
+    line-height: 1.15; color: var(--white); margin-bottom: 24px;
+  }
+  .hero h1 em { font-style: italic; font-weight: 400; }
+  .hero p {
+    font-size: 16px; line-height: 1.7; color: rgba(255,255,255,0.85);
+    margin-bottom: 36px; max-width: 460px;
+  }
+  .btn-primary {
+    display: inline-block; background: var(--pink); color: var(--white);
+    padding: 16px 40px; font-size: 12px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; border: none;
+    cursor: pointer; transition: all 0.3s; border-radius: 2px;
+  }
+  .btn-primary:hover { background: var(--pink-hover); transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-block; border: 1px solid var(--white); color: var(--white);
+    padding: 16px 40px; font-size: 12px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+    transition: all 0.3s; border-radius: 2px; margin-left: 16px;
+    background: transparent;
+  }
+  .btn-outline:hover { background: var(--white); color: var(--black); }
+
+  /* ─── SECTION SHARED ─── */
+  section { padding: 120px 40px; }
+  .section-inner { max-width: 1200px; margin: 0 auto; }
+  .section-tag {
+    font-size: 11px; font-weight: 600; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--pink); margin-bottom: 16px;
+  }
+  .section-title {
+    font-family: var(--serif); font-size: 42px; font-weight: 400;
+    line-height: 1.2; color: var(--black); margin-bottom: 20px;
+  }
+  .section-desc {
+    font-size: 16px; line-height: 1.8; color: var(--grey); max-width: 520px;
+  }
+
+  /* ─── INTRO / ABOUT STRIP ─── */
+  .intro { background: var(--off-white); }
+  .intro-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .intro-img-wrap {
+    position: relative;
+  }
+  .intro-img-wrap img {
+    width: 100%; height: 560px; object-fit: cover;
+  }
+  .intro-img-accent {
+    position: absolute; bottom: -20px; right: -20px;
+    width: 180px; height: 220px; background: var(--blush); z-index: -1;
+  }
+  .intro-text .section-desc { margin-bottom: 32px; }
+  .stat-row { display: flex; gap: 48px; margin-top: 40px; padding-top: 32px; border-top: 1px solid var(--light-grey); }
+  .stat h4 { font-family: var(--serif); font-size: 36px; color: var(--pink); font-weight: 400; }
+  .stat p { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--grey); margin-top: 4px; }
+
+  /* ─── SERVICES ─── */
+  .services { background: var(--white); }
+  .services-header { text-align: center; margin-bottom: 64px; }
+  .services-header .section-desc { margin: 0 auto; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+  .service-card {
+    position: relative; overflow: hidden; cursor: pointer; group: true;
+  }
+  .service-card img {
+    width: 100%; height: 420px; object-fit: cover;
+    transition: transform 0.6s ease, filter 0.6s ease;
+  }
+  .service-card:hover img { transform: scale(1.05); }
+  .service-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 50%);
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 32px; transition: background 0.4s;
+  }
+  .service-card:hover .service-card-overlay {
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.1) 60%);
+  }
+  .service-card h3 {
+    font-family: var(--serif); font-size: 26px; color: var(--white);
+    font-weight: 400; margin-bottom: 8px;
+  }
+  .service-card p {
+    font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.6;
+    max-width: 280px; opacity: 0; transform: translateY(10px);
+    transition: all 0.4s;
+  }
+  .service-card:hover p { opacity: 1; transform: translateY(0); }
+
+  /* ─── FEATURE BANNER ─── */
+  .feature-banner {
+    position: relative; height: 500px; overflow: hidden;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  .feature-banner img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .feature-banner-overlay {
+    position: absolute; inset: 0; background: rgba(0,0,0,0.4);
+  }
+  .feature-banner-content {
+    position: relative; z-index: 2; max-width: 600px; padding: 0 40px;
+  }
+  .feature-banner-content h2 {
+    font-family: var(--serif); font-size: 44px; color: var(--white);
+    font-weight: 400; line-height: 1.2; margin-bottom: 16px;
+  }
+  .feature-banner-content p {
+    font-size: 15px; color: rgba(255,255,255,0.85); line-height: 1.7; margin-bottom: 32px;
+  }
+
+  /* ─── DETAILS ─── */
+  .details { background: var(--off-white); }
+  .details-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 48px;
+    text-align: center;
+  }
+  .detail-item {}
+  .detail-icon {
+    width: 48px; height: 48px; margin: 0 auto 20px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .detail-icon svg { width: 32px; height: 32px; stroke: var(--pink); fill: none; stroke-width: 1.5; }
+  .detail-item h4 {
+    font-family: var(--serif); font-size: 20px; font-weight: 400;
+    color: var(--black); margin-bottom: 8px;
+  }
+  .detail-item p { font-size: 14px; color: var(--grey); line-height: 1.6; }
+
+  /* ─── CONTACT / CTA ─── */
+  .contact { background: var(--white); }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+  }
+  .contact-info {}
+  .contact-info .section-desc { margin-bottom: 40px; }
+  .contact-detail { display: flex; gap: 16px; margin-bottom: 24px; align-items: flex-start; }
+  .contact-detail-icon {
+    width: 20px; height: 20px; flex-shrink: 0; margin-top: 2px;
+  }
+  .contact-detail-icon svg { width: 20px; height: 20px; stroke: var(--pink); fill: none; stroke-width: 1.5; }
+  .contact-detail div {}
+  .contact-detail h5 {
+    font-size: 13px; font-weight: 600; letter-spacing: 0.5px;
+    color: var(--black); margin-bottom: 2px;
+  }
+  .contact-detail p { font-size: 14px; color: var(--grey); line-height: 1.5; }
+  .contact-detail a { color: var(--pink); transition: color 0.3s; }
+  .contact-detail a:hover { color: var(--pink-hover); }
+
+  .contact-form {
+    background: var(--off-white); padding: 48px; border-radius: 4px;
+  }
+  .contact-form h3 {
+    font-family: var(--serif); font-size: 28px; font-weight: 400;
+    color: var(--black); margin-bottom: 8px;
+  }
+  .contact-form > p {
+    font-size: 14px; color: var(--grey); margin-bottom: 32px; line-height: 1.5;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block; font-size: 12px; font-weight: 600;
+    letter-spacing: 0.5px; color: var(--charcoal); margin-bottom: 6px;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 12px 16px; border: 1px solid var(--light-grey);
+    border-radius: 2px; font-family: var(--sans); font-size: 14px;
+    color: var(--charcoal); background: var(--white);
+    transition: border-color 0.3s; outline: none;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--pink);
+  }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-submit {
+    width: 100%; background: var(--pink); color: var(--white);
+    padding: 16px; border: none; font-family: var(--sans);
+    font-size: 12px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; cursor: pointer; border-radius: 2px;
+    transition: background 0.3s; margin-top: 8px;
+  }
+  .form-submit:hover { background: var(--pink-hover); }
+
+  /* ─── FOOTER ─── */
+  .site-footer {
+    background: var(--black); color: rgba(255,255,255,0.7);
+    padding: 64px 40px 32px;
+  }
+  .footer-inner {
+    max-width: 1200px; margin: 0 auto;
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px;
+    padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-brand .logo-text { color: var(--white); font-size: 24px; }
+  .footer-brand .logo-sub { color: rgba(255,255,255,0.5); }
+  .footer-brand p { font-size: 14px; line-height: 1.7; margin-top: 16px; max-width: 300px; }
+  .footer-col h5 {
+    font-size: 12px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--white); margin-bottom: 20px;
+  }
+  .footer-col a {
+    display: block; font-size: 14px; color: rgba(255,255,255,0.6);
+    margin-bottom: 12px; transition: color 0.3s;
+  }
+  .footer-col a:hover { color: var(--pink); }
+  .footer-col p { font-size: 14px; line-height: 1.6; }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 32px; font-size: 13px;
+  }
+  .footer-social { display: flex; gap: 16px; }
+  .footer-social a {
+    width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+  }
+  .footer-social a:hover { border-color: var(--pink); background: var(--pink); }
+  .footer-social svg { width: 16px; height: 16px; fill: rgba(255,255,255,0.7); }
+  .footer-social a:hover svg { fill: var(--white); }
+
+  /* ─── MOBILE ─── */
+  .mobile-menu-btn { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+  .mobile-menu-btn span { display: block; width: 24px; height: 2px; background: var(--black); margin: 5px 0; transition: all 0.3s; }
+
+  @media (max-width: 1024px) {
+    .intro-grid, .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .hero h1 { font-size: 44px; }
+    .hero-content { padding: 0 40px; }
+  }
+  @media (max-width: 768px) {
+    section { padding: 80px 24px; }
+    .header-inner { padding: 14px 24px; }
+    nav { display: none; }
+    .mobile-menu-btn { display: block; }
+    .hero { min-height: 600px; }
+    .hero h1 { font-size: 36px; }
+    .hero-content { padding: 0 24px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .details-grid { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .form-row { grid-template-columns: 1fr; }
+    .stat-row { gap: 32px; }
+    .footer-top { grid-template-columns: 1fr; gap: 32px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .feature-banner { height: 400px; }
+    .feature-banner-content h2 { font-size: 32px; }
+    .section-title { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ HEADER ═══ -->
+<header class="site-header" id="header">
+  <div class="header-inner">
+    <a href="#" class="logo-group">
+      <span class="logo-text">Magnolia Flowers</span>
+      <span class="logo-sub">Since 2003</span>
+    </a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#weddings">Weddings</a>
+      <a href="#contact">Contact</a>
+      <a href="https://www.magnoliaflorist.com.au/online-store" class="nav-cta">Order Flowers</a>
+    </nav>
+    <button class="mobile-menu-btn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <img class="hero-img" src="https://static.wixstatic.com/media/c9b72a_0dfd5805664e48f18e4524e688136d60~mv2.jpg/v1/fill/w_1960,h_928,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/c9b72a_0dfd5805664e48f18e4524e688136d60~mv2.jpg" alt="Bride holding a lush bouquet of pink and white flowers by Magnolia Flowers Hobart">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-tag">Hobart's Boutique Florist</p>
+    <h1>Where every stem tells a <em>story</em></h1>
+    <p>Hand-crafted arrangements for life's most meaningful moments — delivered same day across Hobart and surrounding areas.</p>
+    <a href="https://www.magnoliaflorist.com.au/online-store" class="btn-primary">Order Now</a>
+    <a href="#contact" class="btn-outline">Get in Touch</a>
+  </div>
+</section>
+
+<!-- ═══ INTRO / ABOUT ═══ -->
+<section class="intro" id="about">
+  <div class="section-inner">
+    <div class="intro-grid">
+      <div class="intro-img-wrap">
+        <img src="https://static.wixstatic.com/media/c9b72a_a3a4746a1a2b42749cf7e30a073aae6d~mv2.jpeg/v1/fill/w_1038,h_1228,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/c9b72a_a3a4746a1a2b42749cf7e30a073aae6d~mv2.jpeg" alt="Inside Magnolia Flowers boutique shop in South Hobart">
+        <div class="intro-img-accent"></div>
+      </div>
+      <div class="intro-text">
+        <p class="section-tag">Our Story</p>
+        <h2 class="section-title">Two decades of blooms in the heart of South Hobart</h2>
+        <p class="section-desc">
+          Since opening our doors in 2003, Magnolia Flowers has grown from a small South Hobart studio into one of Tasmania's most trusted luxury florists. We work with seasonal, locally sourced blooms — and we believe every arrangement should feel as personal as the occasion behind it.
+        </p>
+        <p class="section-desc">
+          Beyond flowers, our boutique is home to curated candles, jewellery, skincare, indoor plants, and locally made gifts — everything you need, gathered under one roof.
+        </p>
+        <div class="stat-row">
+          <div class="stat">
+            <h4>20+</h4>
+            <p>Years of craft</p>
+          </div>
+          <div class="stat">
+            <h4>Same Day</h4>
+            <p>Hobart delivery</p>
+          </div>
+          <div class="stat">
+            <h4>7 Days</h4>
+            <p>Order anytime</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SERVICES ═══ -->
+<section class="services" id="services">
+  <div class="section-inner">
+    <div class="services-header">
+      <p class="section-tag">What We Do</p>
+      <h2 class="section-title">Flowers for every chapter</h2>
+      <p class="section-desc">From an intimate birthday bouquet to a grand-scale corporate gala, we design for the moment — not the mould.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <img src="https://static.wixstatic.com/media/c9b72a_37e37be0f44c4dada04253b576d9fdf3~mv2.jpg/v1/fill/w_640,h_678,al_c,q_85,enc_avif,quality_auto/c9b72a_37e37be0f44c4dada04253b576d9fdf3~mv2.jpg" alt="Beautiful bridal bouquet by Magnolia Flowers">
+        <div class="service-card-overlay">
+          <h3>Weddings</h3>
+          <p>Bridal bouquets, ceremony arches, table centrepieces — designed around your vision, not ours.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <img src="https://static.wixstatic.com/media/c9b72a_9cc11561b46c49249a1363cf949f0bbb~mv2_d_4928_3264_s_4_2.jpg/v1/fill/w_1038,h_1100,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/c9b72a_9cc11561b46c49249a1363cf949f0bbb~mv2_d_4928_3264_s_4_2.jpg" alt="Corporate flower arrangement by Magnolia Flowers">
+        <div class="service-card-overlay">
+          <h3>Corporate</h3>
+          <p>Weekly office flowers, event styling, and reception arrangements that leave a lasting impression.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <img src="https://static.wixstatic.com/media/c9b72a_c0bb11646a0d417caa8d43b30afebbea~mv2_d_5760_3840_s_4_2.jpg/v1/fill/w_1038,h_1228,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/c9b72a_c0bb11646a0d417caa8d43b30afebbea~mv2_d_5760_3840_s_4_2.jpg" alt="Seasonal flower bouquet at Magnolia Flowers shop">
+        <div class="service-card-overlay">
+          <h3>Everyday Moments</h3>
+          <p>Birthdays, anniversaries, thank-yous, or just because — same-day delivery across greater Hobart.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURE BANNER (WEDDINGS) ═══ -->
+<section class="feature-banner" id="weddings">
+  <img src="https://static.wixstatic.com/media/11062b_1dc751840b014a87822cdbe0e89e22a0~mv2.jpeg/v1/fill/w_1960,h_928,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/11062b_1dc751840b014a87822cdbe0e89e22a0~mv2.jpeg" alt="Elegant flower arrangement detail">
+  <div class="feature-banner-overlay"></div>
+  <div class="feature-banner-content">
+    <h2>Your wedding, your flowers — no templates</h2>
+    <p>We sit down with every couple for a free consultation. Whether it's a handful of wildflowers or a full venue transformation, we'll make it feel unmistakably yours.</p>
+    <a href="#contact" class="btn-primary">Book a Consultation</a>
+  </div>
+</section>
+
+<!-- ═══ WHY US DETAILS ═══ -->
+<section class="details">
+  <div class="section-inner">
+    <div class="details-grid">
+      <div class="detail-item">
+        <div class="detail-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <h4>Seasonal &amp; Local</h4>
+        <p>We source the freshest Tasmanian and Australian blooms — what's in season shapes every arrangement.</p>
+      </div>
+      <div class="detail-item">
+        <div class="detail-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h4>Same-Day Delivery</h4>
+        <p>Order before 1pm (including Saturdays) for same-day delivery anywhere in greater Hobart.</p>
+      </div>
+      <div class="detail-item">
+        <div class="detail-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+        </div>
+        <h4>Made by Hand</h4>
+        <p>Every bouquet is designed and assembled by our experienced florists — never mass-produced, always personal.</p>
+      </div>
+      <div class="detail-item">
+        <div class="detail-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        </div>
+        <h4>Visit the Boutique</h4>
+        <p>352 Macquarie Street, South Hobart — browse flowers, gifts, candles, and homewares in person.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT CTA ═══ -->
+<section class="contact" id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="section-tag">Get in Touch</p>
+        <h2 class="section-title">Let's create something beautiful together</h2>
+        <p class="section-desc">Whether you're planning a wedding, need weekly office flowers, or just want to brighten someone's day — we'd love to hear from you.</p>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h5>Visit Us</h5>
+            <p>352 Macquarie Street, South Hobart 7004</p>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+          </div>
+          <div>
+            <h5>Call Us</h5>
+            <p><a href="tel:0418313414">0418 313 414</a></p>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <h5>Email</h5>
+            <p><a href="mailto:orders@magnoliaflorist.com.au">orders@magnoliaflorist.com.au</a></p>
+          </div>
+        </div>
+
+        <div class="contact-detail">
+          <div class="contact-detail-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <h5>Opening Hours</h5>
+            <p>Mon – Fri: 10am – 5pm (Winter 4pm)<br>Saturday: 10am – 1pm</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <h3>Send us a message</h3>
+        <p>We'll get back to you within a few hours during business hours.</p>
+        <form onsubmit="event.preventDefault(); this.querySelector('.form-submit').textContent='Message Sent!'; this.querySelector('.form-submit').style.background='#333';">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Jane Smith" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="0400 000 000">
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="jane@example.com" required>
+          </div>
+          <div class="form-group">
+            <label for="occasion">What's the occasion?</label>
+            <select id="occasion" name="occasion">
+              <option value="">Select an option</option>
+              <option value="wedding">Wedding or Event</option>
+              <option value="corporate">Corporate / Weekly Flowers</option>
+              <option value="birthday">Birthday or Anniversary</option>
+              <option value="sympathy">Sympathy</option>
+              <option value="gift">Gift or Just Because</option>
+              <option value="other">Something Else</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Your Message</label>
+            <textarea id="message" name="message" placeholder="Tell us what you have in mind..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit">Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo-group">
+          <span class="logo-text">Magnolia Flowers</span>
+          <span class="logo-sub">Since 2003</span>
+        </div>
+        <p>Hobart's boutique florist — hand-crafted arrangements for weddings, events, and everyday moments that matter.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navigate</h5>
+        <a href="#about">About Us</a>
+        <a href="#services">Services</a>
+        <a href="#weddings">Weddings</a>
+        <a href="https://www.magnoliaflorist.com.au/online-store">Shop Online</a>
+      </div>
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="#services">Wedding Flowers</a>
+        <a href="#services">Corporate Events</a>
+        <a href="#contact">Custom Orders</a>
+        <a href="#services">Same-Day Delivery</a>
+      </div>
+      <div class="footer-col">
+        <h5>Contact</h5>
+        <p>352 Macquarie Street<br>South Hobart 7004</p>
+        <p style="margin-top:12px"><a href="tel:0418313414" style="color:rgba(255,255,255,0.6)">0418 313 414</a></p>
+        <p style="margin-top:4px"><a href="mailto:orders@magnoliaflorist.com.au" style="color:rgba(255,255,255,0.6)">orders@magnoliaflorist.com.au</a></p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2025 Magnolia Flowers. All rights reserved.</span>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/MagnoliaFlowersHobart" aria-label="Facebook" target="_blank">
+          <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+        </a>
+        <a href="https://www.instagram.com/magnoliaflowershobart" aria-label="Instagram" target="_blank">
+          <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1.5"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header scroll effect
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        const headerH = header.offsetHeight;
+        const top = target.getBoundingClientRect().top + window.scrollY - headerH;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // Intersection Observer for fade-in animations
+  const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -50px 0px' };
+  const fadeObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.intro-grid, .service-card, .detail-item, .contact-grid').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.8s ease, transform 0.8s ease';
+    fadeObserver.observe(el);
+  });
+</script>
+
+</body>
+</html>
